@@ -5,14 +5,7 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn website.app:app --bind 0.0.0.0:$PORT
     envVars:
-      - key: FLASK_URL
-        value: https://qushlar-sayt.onrender.com
-
-  - type: worker
-    name: qushlar-bot
-    env: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: python bot/bot.py
-    envVars:
+      - key: BOT_TOKEN
+        value: 8954051802:AAE4BU5Yg_YMFF9NRqR9SN_2hFBRvUTpAFs
       - key: FLASK_URL
         value: https://qushlar-sayt.onrender.com

@@ -4,7 +4,7 @@ import uuid
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes, CallbackQueryHandler, ConversationHandler
 
-BOT_TOKEN = os.environ.get('BOT_TOKEN')
+BOT_TOKEN = os.environ.get('BOT_TOKEN', '8954051802:AAE4BU5Yg_YMFF9NRqR9SN_2hFBRvUTpAFs')
 FLASK_URL = os.environ.get('FLASK_URL', 'http://localhost:5000')
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 DATA_FILE = os.path.join(BASE_DIR, 'data', 'birds.json')
