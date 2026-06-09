@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meni Yaxshi Ko'rgan Qo'shig'im</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<header>
+    <nav>
+        <div class="logo">🎵 Qo'shiqlar</div>
+        <div class="nav-right">
+            <a href="#songs" class="nav-link">Qo'shiqlar</a>
+            <a href="#about" class="nav-link">Haqida</a>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-bg">
+        <div class="floating-note n1">🎵</div>
+        <div class="floating-note n2">🎶</div>
+        <div class="floating-note n3">🎬</div>
+        <div class="floating-note n4">🎶</div>
+        <div class="floating-note n5">🎵</div>
+        <div class="floating-note n6">🎬</div>
+    </div>
+    <div class="hero-content">
+        <span class="hero-badge">Telegram Bot &bull; Musiqa + Klip</span>
+        <h1>Meni Yaxshi<br>Ko'rgan <span class="highlight">Qo'shig'im</span></h1>
+        <p>Sevimli qo'shiqlaringizni audio va klip bilan yuklang, saytda tinglang va tomosha qiling.</p>
+        <div class="hero-buttons">
+            <a href="#songs" class="btn-primary">
+                <span>Qo'shiqlarni ko'rish</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#about" class="btn-secondary">
+                <span>Qanday ishlaydi</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="songs" class="songs-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <div>
+                <h2>Qo'shiqlar <span class="highlight">To'plami</span></h2>
+                <p class="section-sub">Bot orqali yuklangan barcha qo'shiqlar</p>
+            </div>
+        </div>
+
+        {% if birds %}
+        <div class="songs-list">
+            {% for bird in birds %}
+            <div class="song-card">
+                <div class="song-header">
+                    <div class="song-number">{{ loop.index }}</div>
+                    <div class="song-info">
+                        <h3>{{ bird.name }}</h3>
+                    </div>
+                </div>
+
+                <div class="song-media">
+                    <div class="audio-wrapper">
+                        <audio controls preload="metadata" class="audio-player">
+                            <source src="{{ bird.file }}" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    {% if bird.video %}
+                    <div class="video-wrapper">
+                        <video controls preload="metadata" width="100%" class="clip-player">
+                            <source src="{{ bird.video }}" type="video/mp4">
+                        </video>
+                        <span class="video-badge">🎬 Klip</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🎵</div>
+            <h3>Hali qo'shiqlar yo'q</h3>
+            <p>Telegram bot orqali birinchi qo'shiqni yuklang!</p>
+            <div class="empty-steps">
+                <div class="empty-step">
+                    <span class="step-icon">📱</span>
+                    <span>Botga /add Qo'shiq nomi yozing</span>
+                </div>
+                <div class="empty-step">
+                    <span class="step-icon">🎵</span>
+                    <span>Audio faylni yuboring</span>
+                </div>
+                <div class="empty-step">
+                    <span class="step-icon">🎬</span>
+                    <span>Klip videosini yuklang (ixtiyoriy)</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <div>
+                <h2>Bu <span class="highlight">Qanday</span> Ishlaydi</h2>
+                <p class="section-sub">3 oddiy qadam</p>
+            </div>
+        </div>
+
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-icon-wrapper">
+                    <span class="step-num">1</span>
+                    <span class="step-icon">📱</span>
+                </div>
+                <h3>Botga yozing</h3>
+                <p>Telegramda botga /add Qo'shiq nomi deb yozing</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-icon-wrapper">
+                    <span class="step-num">2</span>
+                    <span class="step-icon">🎵</span>
+                </div>
+                <h3>Audio + Klip</h3>
+                <p>Audio va ixtiyoriy klip yuklang</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-icon-wrapper">
+                    <span class="step-num">3</span>
+                    <span class="step-icon">✨</span>
+                </div>
+                <h3>Saytda ko'ring</h3>
+                <p>Avtomatik bu yerda chiqadi</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-logo">🎵 Meni Yaxshi Ko'rgan Qo'shig'im</div>
+            <p>Telegram bot orqali qo'shiqlaringizni yuklang va dunyo bilan ulashing</p>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Barcha huquqlar himoyalangan</span>
+                <span class="footer-heart">💚</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const cursor = document.querySelector('.cursor');
+    const follower = document.querySelector('.cursor-follower');
+
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        follower.style.left = e.clientX + 'px';
+        follower.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, button, .song-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'scale(1.5)';
+            follower.style.transform = 'scale(1.5)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'scale(1)';
+            follower.style.transform = 'scale(1)';
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    });
+
+    document.querySelectorAll('.song-card').forEach((card, i) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = `all 0.5s ease ${i * 0.08}s`;
+        observer.observe(card);
+    });
+
+    document.querySelectorAll('.audio-player').forEach(player => {
+        player.addEventListener('play', function() {
+            document.querySelectorAll('.audio-player').forEach(p => {
+                if (p !== this) p.pause();
+            });
+        });
+    });
+</script>
+</body>
+</html>

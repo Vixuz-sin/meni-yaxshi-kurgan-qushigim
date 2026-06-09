@@ -1,0 +1,11 @@
+{
+  "birds": [
+    {
+      "id": "b6141e2d",
+      "name": "Your Idol",
+      "file": "/static/audio/song_b6141e2d.mp3",
+      "video": "/static/videos/clip_b6141e2d.mp4",
+      "date": "2026-06-09T17:53:35+00:00"
+    }
+  ]
+}
